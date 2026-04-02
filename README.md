@@ -10,15 +10,16 @@ This repository contains the complete DevOps solution for deploying a Node.js ba
 
 ### 1. Database Connection Status
 The application successfully connects to the local MongoDB instance. The screenshot below confirms the `/mongo` health check is passing.
-![Database Connection](./screenshots/mongo_success.png)
+![Database Connection](screenshots/Screenshot 2026-04-02 191007.png)
 
 ### 2. CI/CD Pipeline Status
 Successful deployment history via Bitbucket Pipelines, showing automated SSH deployment and PM2 process management.
-![Pipeline Status](./screenshots/pipeline_success.png)
+
+![Pipeline Details](screenshots/Screenshot%202026-04-02%20190733.png) ![Execution History](screenshots/Screenshot%202026-04-02%20190744.png)
 
 ### 3. Nginx Reverse Proxy
 Verification that Nginx is correctly routing traffic from Port 80 to the application.
-![Browser Output](./screenshots/browser_output.png)
+![Browser Output](screenshots/Screenshot 2026-04-02 190720.png)
 
 ---
 
