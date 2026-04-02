@@ -26,5 +26,5 @@ and deleted immediately after — never stored in the repository.
 | `EC2_HOST` | EC2 public IP or hostname |
 | `EC2_USER` | SSH user (ubuntu) |
 ```
-
+For testing i am adding this line - to activate pipeline
 https://bitbucket.org/ganidynamo/flowautomate-devops
