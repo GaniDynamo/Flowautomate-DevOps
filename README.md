@@ -1,32 +1,48 @@
-# flowautomate-devops
+# Flow Automate DevOps Assignment
+**Submitted by: Arveti Ganesh**
 
-DevOps assignment submission for Flow Automate.
+This repository contains the complete DevOps solution for deploying a Node.js backend API on AWS EC2 (Ubuntu 24.04) with MongoDB integration and a Bitbucket CI/CD pipeline.
 
-## Contents
+##  Live Verification
+**Endpoint URL:** [http://3.82.74.116/mongo](http://3.82.74.116/mongo)
 
-- `userdata.sh` — EC2 User Data bootstrap script for Ubuntu 24.04.
-  Installs Nginx, Node.js 18, PM2, MongoDB, clones and starts the app,
-  and configures Nginx as a reverse proxy on port 80.
+## Project Showcase
 
-- `bitbucket-pipelines.yml` — CI/CD pipeline that SSHes into the EC2
-  instance on every push to main, pulls latest code, runs npm install,
-  and gracefully restarts the app via PM2.
+### 1. Database Connection Status
+The application successfully connects to the local MongoDB instance. The screenshot below confirms the `/mongo` health check is passing.
+![Database Connection](./screenshots/mongo_success.png)
 
-## SSH Key Security
+### 2. CI/CD Pipeline Status
+Successful deployment history via Bitbucket Pipelines, showing automated SSH deployment and PM2 process management.
+![Pipeline Status](./screenshots/pipeline_success.png)
 
-The private key is stored as a secured Bitbucket Repository Variable
-(`SSH_PRIVATE_KEY`). It is written to a temp file during deployment
-and deleted immediately after — never stored in the repository.
+### 3. Nginx Reverse Proxy
+Verification that Nginx is correctly routing traffic from Port 80 to the application.
+![Browser Output](./screenshots/browser_output.png)
 
-## Required Repository Variables
+---
 
-| Variable | Description |
-|---|---|
-| `SSH_PRIVATE_KEY` | EC2 SSH private key (mark as Secured) |
-| `EC2_HOST` | EC2 public IP or hostname |
-| `EC2_USER` | SSH user (ubuntu) |
-```
-For testing i am adding this line - to activate pipeline
-2nd time testing the pipeline
+##  Contents
 
-https://bitbucket.org/ganidynamo/flowautomate-devops
+- `userdata.sh` — **EC2 User Data bootstrap script for Ubuntu 24.04.** Installs Nginx, Node.js 18, PM2, and MongoDB 8.0. It clones the app, handles directory permissions, starts the service with lowercase environment variables (`mongo_uri`), and configures Nginx as a reverse proxy.
+
+- `bitbucket-pipelines.yml` — **CI/CD pipeline.** Automates deployment on every push to the `main` branch. It securely SSHes into the instance, pulls the latest code, runs `npm install`, and gracefully restarts the app via PM2 with `--update-env`.
+
+---
+
+##  Security & Configuration
+
+### SSH Key Security
+The private key is stored as a **secured** Bitbucket Repository Variable (`SSH_PRIVATE_KEY`). It is written to a temporary file during the pipeline execution and deleted immediately after—ensuring it is never stored in the repository.
+
+### Required Repository Variables
+To run this pipeline, the following variables must be configured in Bitbucket Repository Settings:
+
+| Variable | Description | Secured? |
+|---|---|---|
+| `SSH_PRIVATE_KEY` | EC2 SSH private key (.pem content) | **Yes** |
+| `EC2_HOST` | EC2 public IP (3.82.74.116) | No |
+| `EC2_USER` | SSH user (ubuntu) | No |
+
+---
+*Note: This repository was updated on April 2, 2026, to verify final pipeline activation.*
