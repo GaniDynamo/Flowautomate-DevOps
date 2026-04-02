@@ -27,4 +27,6 @@ and deleted immediately after — never stored in the repository.
 | `EC2_USER` | SSH user (ubuntu) |
 ```
 For testing i am adding this line - to activate pipeline
+2nd time testing the pipeline
+
 https://bitbucket.org/ganidynamo/flowautomate-devops
